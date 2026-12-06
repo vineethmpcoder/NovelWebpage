@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novel Design Studio</title>
+<meta name="description" content="Novel Design Studio — architecture, interior and spatial design by Architect Sandeep K, Kannur, Kerala.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, quietly luxurious — a studio monograph.
+   IDEA: the page behaves like the studio's printed portfolio: big renders, generous white margins, ruled captions.
+   PICTURE: the dusk exterior render, full-bleed, with the house mark and name set over it.
+   COLOUR and TYPE: warm plaster white, charcoal from the logo, walnut from the joinery, brick as the sharp accent; Jost throughout.
+   LAYOUT: full-bleed hero, then ruled bands: about, services, work grid with lightbox, process, contact, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f2ed,#141311);--panel:light-dark(#ffffff,#1d1b18);--ink:light-dark(#2f2e2b,#ece8e1);
+--mute:light-dark(#77736c,#a39e95);--line:light-dark(#d9d3ca,#34312c);--wood:light-dark(#6b4a35,#c39a78);--brick:light-dark(#a24b33,#e07a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,"Futura","Century Gothic",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h2{font-weight:500;font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 18px;text-wrap:balance}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,20px);font-weight:300;max-width:62ch;color:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);transition:background .3s,box-shadow .3s;color:#fff}
+.nav.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:30px;height:30px}
+.brand b{font-weight:700;letter-spacing:.32em;font-size:17px}
+.brand span{font-weight:300;letter-spacing:.2em;font-size:12px;display:block;margin-top:-4px}
+.links{display:flex;gap:clamp(14px,2.4vw,32px);font-size:15px}
+.links a{text-decoration:none;padding:10px 0;opacity:.9}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+@media(max-width:760px){.menu{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);color:var(--ink);padding:8px max(5vw,16px) 16px;box-shadow:0 8px 20px rgba(0,0,0,.12)}.links.open{display:flex}.links a{padding:12px 0;border-bottom:1px solid var(--line)}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M12 94V40L50 7l38 33v54H58" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="miter"/><path d="M34 94V56h26v22H48" fill="none" stroke="currentColor" stroke-width="11"/></symbol>
+</defs></svg>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Novel Design Studio home"><svg><use href="#mark"/></svg><div><b>NOVEL</b><span>design studio</span></div></a>
+  <nav class="links" id="links">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2"/></svg></button>
+</header>
+
+<style>
+.hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;color:#fff;background:#1d2226 url(img/exterior.jpg) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,14,.55) 0%,rgba(10,12,14,.05) 35%,rgba(10,12,14,.15) 55%,rgba(10,12,14,.82) 100%)}
+.hero .in{position:relative;padding:120px max(5vw,16px) clamp(40px,6vw,72px);max-width:1340px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero svg{width:64px;height:64px;margin-bottom:18px}
+.hero h1{margin:0;font-weight:700;font-size:clamp(52px,10vw,128px);line-height:.95;letter-spacing:.18em}
+.hero .sub{font-weight:300;font-size:clamp(18px,2.6vw,32px);letter-spacing:.32em;margin-top:6px}
+.hero p{margin:0 0 18px;font-weight:300;font-size:17px;max-width:44ch}
+.who{border-top:1px solid rgba(255,255,255,.45);padding-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.who b{font-weight:500;font-size:18px;display:block}
+.who small{letter-spacing:.12em;opacity:.85}
+.yrs{font-size:40px;font-weight:300;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:1px solid currentColor;text-decoration:none;font:500 15px Jost,sans-serif;background:none;color:inherit;cursor:pointer;transition:background .2s,color .2s}
+.btn.fill{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero .btn:hover{background:#fff;color:#111;border-color:#fff}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.hero{background-position:62% center}}
+</style>
+<section class="hero" id="top">
+  <div class="in">
+    <div>
+      <svg><use href="#mark"/></svg>
+      <h1>NOVEL</h1>
+      <div class="sub">design studio</div>
+    </div>
+    <div>
+      <p>Modern, functional and timeless spaces — architecture and interiors designed with clean aesthetics, strong detailing and real life in mind.</p>
+      <div class="who">
+        <div><b>Ar. Sandeep K</b><small>ARCHITECT · KANNUR, KERALA</small></div>
+        <div style="text-align:right"><div class="yrs">5+</div><small>years in practice</small></div>
+      </div>
+      <div class="ctas"><a class="btn fill" href="#work">View projects</a><a class="btn" href="#contact">Start a project</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about figure{margin:0;position:relative}
+.about figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about figure::after{content:"";position:absolute;inset:auto -14px -14px auto;width:45%;height:45%;border:1px solid var(--wood);z-index:-1}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:28px}
+.facts div{padding:16px 12px 0 0}
+.facts b{display:block;font-size:26px;font-weight:400;color:var(--wood)}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about figure img{aspect-ratio:4/3}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <figure><img src="img/living.jpg" alt="Double-height living room with walnut TV unit, clerestory window and sheer curtains" loading="lazy"></figure>
+    <div>
+      <h2>Design that feels new, meaningful and built for real life</h2>
+      <p class="lede">Novel Design Studio is a forward-thinking architecture and interior design firm led by Architect Sandeep K. For more than five years I have been designing homes and interiors that blend innovative ideas with thoughtful planning.</p>
+      <p>Every project starts with how people will actually live in a space — where light falls in the morning, how a family gathers, what should feel open and what should feel private. From there I work toward calm, honest materials: warm timber, exposed brick, stone floors and greenery brought indoors.</p>
+      <div class="facts">
+        <div><b>5+</b><span class="small">years of practice</span></div>
+        <div><b>3</b><span class="small">disciplines under one roof</span></div>
+        <div><b>Kerala</b><span class="small">based in Kannur</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{background:var(--panel);border-block:1px solid var(--line)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.svc-grid article{padding:28px 28px 8px 0}
+.svc-grid article+article{padding-left:28px;border-left:1px solid var(--line)}
+.svc-grid svg{width:44px;height:44px;color:var(--brick);margin-bottom:14px}
+.svc-grid h3{font-weight:500;font-size:22px;margin:0 0 8px}
+.svc-grid ul{padding-left:18px;margin:12px 0 0;color:var(--mute)}
+@media(max-width:860px){.svc-grid{grid-template-columns:1fr}.svc-grid article,.svc-grid article+article{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="band svc" id="services">
+  <div class="wrap">
+    <h2>What I design</h2>
+    <p class="lede">One studio from the first sketch to the last cabinet handle, so the building and the interior speak the same language.</p>
+    <div class="svc-grid">
+      <article>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 42V20L24 6l18 14v22zM18 42V28h12v14"/></svg>
+        <h3>Architecture</h3>
+        <p>Residences and small buildings planned around climate, site and the way you live.</p>
+        <ul><li>Concept and planning</li><li>3D visualisation</li><li>Working drawings</li><li>Permit drawings</li></ul>
+      </article>
+      <article>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 34h36M10 34V22h28v12M14 22v-8h20v8M10 34v6M38 34v6"/></svg>
+        <h3>Interior design</h3>
+        <p>Living rooms, bedrooms, kitchens and dining spaces with custom joinery and lighting.</p>
+        <ul><li>Space planning</li><li>Furniture and joinery design</li><li>Materials and lighting</li><li>Photo-real renders</li></ul>
+      </article>
+      <article>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 40h32M8 40V8M8 30h10v-10h10V10h12"/></svg>
+        <h3>Spatial design</h3>
+        <p>Double-height volumes, staircases, courtyards and transitions that make a home feel generous.</p>
+        <ul><li>Feature staircases</li><li>Indoor courtyards</li><li>Sunken seating</li><li>Ceiling and light design</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);font:400 15px Jost,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:28px}
+.tile{grid-column:span 2;position:relative;overflow:hidden;cursor:zoom-in;background:var(--line);border:0;padding:0;text-align:left;color:#fff;aspect-ratio:4/3}
+.tile.wide{grid-column:span 4;aspect-ratio:auto}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.tile:hover img{transform:scale(1.04)}
+.tile .cap{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.tile .cap b{display:block;font-weight:500;font-size:17px}
+.tile .cap span{font-size:13px;opacity:.85}
+.tile[hidden]{display:none}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.tile.wide{grid-column:span 1;aspect-ratio:4/3}.tile.wide:first-child{grid-column:span 2}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.tile,.tile.wide,.tile.wide:first-child{grid-column:span 1}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <div><h2>Selected work</h2><p class="small" style="margin:0">Renders from recent residential projects. Captions describe each space.</p></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(12,11,10,.94);display:none;grid-template-rows:1fr auto;color:#fff}
+.lb.open{display:grid}
+.lb figure{margin:0;display:grid;place-items:center;padding:60px 64px 12px;min-height:0}
+.lb img{max-height:calc(100svh - 150px);width:auto;object-fit:contain}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(4vw,16px) 20px}
+.lb button{width:48px;height:48px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:22px;cursor:pointer}
+.lb .x{position:absolute;top:12px;right:12px}
+@media(max-width:600px){.lb figure{padding:60px 8px 8px}}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project image">
+  <button class="x" id="lbX" aria-label="Close">×</button>
+  <figure><img id="lbImg" alt=""></figure>
+  <div class="bar"><button id="lbPrev" aria-label="Previous image">‹</button><div id="lbCap" style="text-align:center"></div><button id="lbNext" aria-label="Next image">›</button></div>
+</div>
+
+<style>
+.proc{background:var(--wood);color:#fff}
+:root[data-theme=dark] .proc{color:#1a1410}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .proc{color:#1a1410}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:36px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{padding:22px 22px 0 0;border-top:1px solid currentColor}
+.steps li+li{padding-left:22px}
+.steps b{display:block;font-size:20px;font-weight:500;margin-bottom:6px}
+.steps p{margin:0;opacity:.85}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.steps li:nth-child(3){padding-left:0}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.steps li,.steps li+li{padding-left:0}}
+</style>
+<section class="band proc" id="process">
+  <div class="wrap">
+    <h2>How a project comes together</h2>
+    <ol class="steps">
+      <li><b>Listen</b><p>A conversation about your site, family, budget and the way you want to live.</p></li>
+      <li><b>Plan</b><p>Zoning, layouts and early sketches until the plan feels right.</p></li>
+      <li><b>Visualise</b><p>Detailed 3D renders of every key space, so you see materials and light before building.</p></li>
+      <li><b>Detail</b><p>Drawings for construction, joinery and lighting, with support on site.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.cl{list-style:none;padding:0;margin:24px 0 0}
+.cl li{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cl svg{width:22px;height:22px;flex:none;color:var(--brick)}
+.cl a{text-decoration:none}.cl a:hover{text-decoration:underline}
+form{background:var(--panel);border:1px solid var(--line);padding:clamp(20px,3vw,36px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select,textarea{font:16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:12px;min-height:46px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#out{display:none;border-left:3px solid var(--brick);padding:12px 14px;background:var(--bg);font-size:15px}
+#out pre{white-space:pre-wrap;font:inherit;margin:8px 0 12px}
+@media(max-width:760px){.contact,.row{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Let's design your space</h2>
+      <p class="lede">Planning a new home, a renovation or an interior? Tell me a little about it and I'll get back to you.</p>
+      <ul class="cl">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><a href="tel:+919847123456">+91 9847 123 456</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:hello@noveldesignstudio.in">hello@noveldesignstudio.in</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><a href="https://www.instagram.com/novel_designstudio/" target="_blank" rel="noopener">@novel_designstudio</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><a href="https://www.noveldesignstudio.in" target="_blank" rel="noopener">www.noveldesignstudio.in</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Kannur, Kerala, India</span></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <div class="row">
+        <label>Your name<input id="fName" name="name" required autocomplete="name"></label>
+        <label>Phone or email<input id="fReach" name="reach" required></label>
+      </div>
+      <div class="row">
+        <label>Project type<select id="fType"><option>New home</option><option>Interior design</option><option>Renovation</option><option>Commercial space</option><option>Something else</option></select></label>
+        <label>Location<input id="fLoc" placeholder="e.g. Kannur"></label>
+      </div>
+      <label>Tell me about the project<textarea id="fMsg" placeholder="Plot size, rooms, timeline, style you like…"></textarea></label>
+      <button class="btn fill" type="submit">Prepare my enquiry</button>
+      <div id="out" aria-live="polite">
+        <b>Your enquiry is ready.</b> Send it by email or WhatsApp, or copy it:
+        <pre id="outText"></pre>
+        <div class="ctas" style="margin-top:0">
+          <a class="btn" id="mailBtn" href="#">Email</a>
+          <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="btn" type="button" id="copyBtn">Copy text</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:#24231f;color:#d9d4cc;padding:40px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .brand{color:#fff}
+footer nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+</style>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg><use href="#mark"/></svg><div><b>NOVEL</b><span>design studio</span></div></a>
+    <nav><span>Architecture</span><span>·</span><span>Interior</span><span>·</span><span>Spatial design</span></nav>
+    <div class="small" style="color:#a9a398">© <span id="yr"></span> Novel Design Studio · Ar. Sandeep K</div>
+  </div>
+</footer>
+
+<script>
+{
+const works=[
+  {src:'img/stair-courtyard.jpg',t:'Floating stair and indoor courtyard',c:'Living',d:'Steel-and-timber stair over a brick wall and garden bed',wide:true},
+  {src:'img/bedroom.jpg',t:'Master bedroom',c:'Bedroom',d:'Fluted headboard wall, cove ceiling and window seat'},
+  {src:'img/dining.jpg',t:'Sunken lounge and dining',c:'Dining',d:'Curved conversation pit beside a textured dining wall'},
+  {src:'img/kitchen.jpg',t:'Walnut and white kitchen',c:'Kitchen',d:'L-shaped kitchen with a sculpted breakfast counter',wide:true},
+  {src:'img/living.jpg',t:'Double-height living room',c:'Living',d:'Clerestory light, curved TV unit and layered curtains'},
+  {src:'img/exterior.jpg',t:'Residence at dusk',c:'Exterior',d:'Pitched roof with timber louvres and a glass balcony',wide:true}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const grid=document.getElementById('grid'),filters=document.getElementById('filters');
+grid.innerHTML=works.map((w,i)=>`<button class="tile${w.wide?' wide':''}" data-i="${i}" data-c="${esc(w.c)}" aria-label="Open ${esc(w.t)}"><img src="${esc(w.src)}" alt="${esc(w.t)}" loading="lazy"><span class="cap"><b>${esc(w.t)}</b><span>${esc(w.c)} · ${esc(w.d)}</span></span></button>`).join('');
+const cats=['All',...new Set(works.map(w=>w.c))];
+filters.innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+let visible=works.map((_,i)=>i);
+filters.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const c=b.dataset.c;visible=[];
+  grid.querySelectorAll('.tile').forEach(t=>{const show=c==='All'||t.dataset.c===c;t.hidden=!show;t.classList.toggle('wide',show&&c==='All'&&works[t.dataset.i].wide);if(show)visible.push(+t.dataset.i)});
+});
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+let cur=0,lastFocus=null;
+const show=i=>{cur=i;const w=works[i];lbImg.src=w.src;lbImg.alt=w.t;lbCap.innerHTML=`<b>${esc(w.t)}</b><br><span class="small" style="color:#bbb">${esc(w.d)}</span>`};
+const step=d=>{const p=visible.indexOf(cur);show(visible[(p+d+visible.length)%visible.length])};
+const close=()=>{lb.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()};
+grid.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;lastFocus=t;show(+t.dataset.i);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbX').focus()});
+document.getElementById('lbX').onclick=close;
+document.getElementById('lbPrev').onclick=()=>step(-1);
+document.getElementById('lbNext').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+const nav=document.getElementById('nav'),links=document.getElementById('links'),menuBtn=document.getElementById('menuBtn');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>60||links.classList.contains('open'));
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+menuBtn.onclick=()=>{const o=links.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);onScroll()};
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');onScroll()}});
+
+const form=document.getElementById('form'),out=document.getElementById('out'),outText=document.getElementById('outText');
+const ids=['fName','fReach','fType','fLoc','fMsg'];
+try{const s=JSON.parse(localStorage.getItem('nds-enquiry')||'{}');ids.forEach(id=>{if(s[id])document.getElementById(id).value=s[id]})}catch(e){}
+form.addEventListener('input',()=>{try{const s={};ids.forEach(id=>s[id]=document.getElementById(id).value);localStorage.setItem('nds-enquiry',JSON.stringify(s))}catch(e){}});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  for(const id of ['fName','fReach']){const el=document.getElementById(id);if(!v(id)){el.focus();el.style.borderColor='var(--brick)';return}el.style.borderColor=''}
+  const text=`Hello Sandeep,\n\nI'm ${v('fName')} and I'd like to discuss a project.\nProject type: ${v('fType')}${v('fLoc')?`\nLocation: ${v('fLoc')}`:''}\n${v('fMsg')?`\n${v('fMsg')}\n`:''}\nYou can reach me at: ${v('fReach')}`;
+  outText.textContent=text;out.style.display='block';
+  document.getElementById('mailBtn').href='mailto:hello@noveldesignstudio.in?subject='+encodeURIComponent('Project enquiry – '+v('fType'))+'&body='+encodeURIComponent(text);
+  document.getElementById('waBtn').href='https://wa.me/919847123456?text='+encodeURIComponent(text);
+});
+document.getElementById('copyBtn').addEventListener('click',async e=>{
+  const b=e.currentTarget;try{await navigator.clipboard.writeText(outText.textContent);b.textContent='Copied'}catch(err){b.textContent='Select the text above to copy'}
+  setTimeout(()=>b.textContent='Copy text',2200);
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
